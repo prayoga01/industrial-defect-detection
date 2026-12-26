@@ -50,7 +50,24 @@ The autoencoder redraws the photo and looks for differences. It did no better th
 
 Run them in order in Google Colab. Notebooks 2 and 4 use a T4 GPU. The results are passed on through your Google Drive, in the folder `industrial-defect-detection`.
 
-**Tools:** Python, PyTorch, OpenCV, scikit-learn, ONNX Runtime
+**Tools:** Python, PyTorch, OpenCV, scikit-learn, ONNX Runtime, FastAPI, Docker
+
+## API
+
+The model also runs as an API, built with FastAPI and Docker.
+
+```
+docker build -t defect-detection .
+docker run --rm -p 8000:8000 defect-detection
+```
+
+Open http://127.0.0.1:8000/docs and upload a photo to `POST /inspect`. The `samples` folder has two photos to try. The API returns the decision, the score and the limit:
+
+```json
+{"decision": "REJECT", "score": 2.226, "limit": 2.016}
+```
+
+For both sample photos, the API gives the same decision and score as the notebooks.
 
 ## Limitations
 
@@ -61,7 +78,7 @@ Run them in order in Google Colab. Notebooks 2 and 4 use a T4 GPU. The results a
 
 ## Data and references
 
-The photos come from [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (non-commercial use only). The figures in this repository contain photos from the dataset, with outlines, labels and score maps added, and are shared under the same license.
+The photos come from [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (non-commercial use only). The figures in this repository contain photos from the dataset, with outlines, labels and score maps added, and are shared under the same license. The model file stores features of the training photos, and `samples` contains two photos from the dataset, so both are shared under the same license.
 
 - Bergmann, P., Fauser, M., Sattlegger, D., and Steger, C. "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection." CVPR 2019.
 - Roth, K., Pemula, L., Zepeda, J., Schölkopf, B., Brox, T., and Gehler, P. "Towards Total Recall in Industrial Anomaly Detection." CVPR 2022.

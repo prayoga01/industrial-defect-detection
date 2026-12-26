@@ -5,3 +5,5 @@ data/
 *.npz
 *.onnx
 *.tar.xz
+.venv/
+!model/defect_detector.onnx
